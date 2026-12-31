@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "name": "chromium:boot-shared-state",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:three-enhanced-chats-offline",
+      "status": "PASS",
+      "detail": "Native local-engine routing fixture; old engine separately regression-tested"
+    },
+    {
+      "name": "chromium:voice-prepares-during-chat-reveal-and-prefetches-next-line",
+      "status": "PASS",
+      "detail": {
+        "early": {
+          "events": [
+            {
+              "event": "reply",
+              "at": 6813.0999999940395
+            },
+            {
+              "event": "translation",
+              "at": 6814.699999988079
+            },
+            {
+              "event": "translation",
+              "at": 6814.699999988079
+            },
+            {
+              "event": "tts",
+              "at": 6829.299999982119
+            },
+            {
+              "event": "tts",
+              "at": 6829.4000000059605
+            }
+          ],
+          "busy": true,
+          "lines": 1
+        },
+        "scope": "Delayed protocol fixtures, not live MiniMax network timing"
+      }
+    },
+    {
+      "name": "chromium:canonical-round-trip-preserves-legacy",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:outfits-background-and-memory",
+      "status": "FAIL",
+      "error": "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#lookBtn')\u001b[22m\n\u001b[2m    - locator resolved to <button id=\"lookBtn\" title=\"场景与服装\" class=\"iconbtn\" aria-label=\"换装\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    56 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\companion-tests.cjs:75:138\n    at async test (D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\companion-tests.cjs:12:73)\n    at async run (D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\companion-tests.cjs:75:2)\n    at async D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\companion-tests.cjs:216:232"
+    }
+  ],
+  "executedAt": "2026-12-31T11:17:08.179Z",
+  "native_responses": "FIXTURES ONLY",
+  "android_device": "NOT EXECUTED",
+  "iphone11_ios16_6": "NOT EXECUTED",
+  "real_ai_tts_asr": "NOT EXECUTED"
+}

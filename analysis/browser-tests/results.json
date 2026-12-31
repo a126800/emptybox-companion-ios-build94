@@ -1,0 +1,18 @@
+{
+  "executed_at": "2026-12-31T10:30:14.018Z",
+  "cases": [
+    {
+      "name": "chromium:first-launch",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:onboarding-home",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n10 !== 13\n\n    at D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\web-tests.cjs:19:437\n    at async test (D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\web-tests.cjs:10:47)\n    at async run (D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\web-tests.cjs:19:2)\n    at async D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\web-tests.cjs:39:236"
+    }
+  ],
+  "screenshotWarnings": [],
+  "native_responses": "FIXTURES ONLY",
+  "physical_iphone11_ios16_6": "NOT TESTED",
+  "live_ai_with_user_key": "NOT TESTED"
+}

@@ -1,0 +1,42 @@
+{
+  "fixture": "Native persistence responses are test fixtures; actual file IO and WKWebView are separately tested on macOS",
+  "cases": [
+    {
+      "name": "chromium:migrate existing canonical data without deleting original fields",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:critical chat commit is immediate and survives reload above old quota",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:long-term memory over 400 facts does not discard oldest entries",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:failed native commit retains unsaved chat and retries without duplicates",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:unreadable native state blocks default overwrite until successful reload",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:stale writer cannot overwrite another page and import refreshes revision",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:companion keeps failed chat snapshot through later setting writes",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:background flush uses async bridge without unload prompt and preserves latest revision",
+      "status": "PASS"
+    },
+    {
+      "name": "chromium:no page exceptions",
+      "status": "FAIL",
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ [\n+   '存档读取失败（测试夹具）',\n+   '存档读取失败（测试夹具）',\n+   '存档读取失败（测试夹具）'\n+ ]\n- []\n\n    at D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\durable-storage-tests.cjs:41:57\n    at test (D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\durable-storage-tests.cjs:5:40)\n    at run (D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\durable-storage-tests.cjs:41:9)\n    at async D:\\QQ\\-v2.3-build94-\\emptybox-companion-ios-v2.3-build94\\tools\\durable-storage-tests.cjs:44:232"
+    }
+  ]
+}

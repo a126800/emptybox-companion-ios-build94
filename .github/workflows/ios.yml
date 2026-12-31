@@ -1,0 +1,44 @@
+name: Build TrollStore IPA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check project resources and scripts
+        run: python3 tools/check_project.py
+      - name: Build ARM64 app and ad-hoc IPA
+        run: bash scripts/build-ipa.sh
+      - name: Test WKWebView on iOS Simulator (non-gating)
+        continue-on-error: true
+        run: bash scripts/test-ios.sh
+      - name: Upload IPA and build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: EmptyBox-iOS-IPA-build94
+          path: |
+            dist/*
+            build/logs/*
+            build/logs/keyboard-screenshots/**
+            build/iOS-Tests.xcresult
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Publish build release
+        if: success() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ios-build-$GITHUB_RUN_NUMBER"
+          gh release create "$TAG" dist/*.ipa dist/SHA256SUMS.txt dist/ipa-verification.json \
+            --title "空盒子.伴侣 2.3 build 94" \
+            --notes "GitHub Actions macOS build for iOS 16 TrollStore. The IPA is ad-hoc signed and intended for TrollStore installation."
